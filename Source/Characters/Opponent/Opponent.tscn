@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://lvl25jy2a3oe"]
+
+[ext_resource type="Script" uid="uid://h8bliag4idrq" path="res://Source/Characters/Opponent/Opponent.gd" id="1_lrua7"]
+[ext_resource type="Texture2D" uid="uid://urgfbbjqg6ui" path="res://Data/Textures/Paddle.png" id="1_sr0r2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lrua7"]
+size = Vector2(100, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hc7pn"]
+size = Vector2(100, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sr0r2"]
+size = Vector2(100, 30)
+
+[node name="Opponent" type="Sprite2D"]
+texture = ExtResource("1_sr0r2")
+centered = false
+script = ExtResource("1_lrua7")
+
+[node name="Top" type="Area2D" parent="."]
+
+[node name="CollisionTop" type="CollisionShape2D" parent="Top"]
+position = Vector2(50, 15)
+shape = SubResource("RectangleShape2D_lrua7")
+
+[node name="TopMid" type="Area2D" parent="."]
+
+[node name="CollisionTopMid" type="CollisionShape2D" parent="TopMid"]
+position = Vector2(50, 45)
+shape = SubResource("RectangleShape2D_hc7pn")
+
+[node name="Mid" type="Area2D" parent="."]
+
+[node name="CollisionMid" type="CollisionShape2D" parent="Mid"]
+position = Vector2(50, 75)
+shape = SubResource("RectangleShape2D_sr0r2")
+
+[node name="BotMid" type="Area2D" parent="."]
+
+[node name="CollisionBotMid" type="CollisionShape2D" parent="BotMid"]
+position = Vector2(50, 105)
+shape = SubResource("RectangleShape2D_sr0r2")
+
+[node name="Bot" type="Area2D" parent="."]
+
+[node name="CollisionBot" type="CollisionShape2D" parent="Bot"]
+position = Vector2(50, 135)
+shape = SubResource("RectangleShape2D_sr0r2")
+
+[connection signal="body_entered" from="Top" to="." method="onTopBodyEntered"]
+[connection signal="body_entered" from="TopMid" to="." method="onTopMidBodyEntered"]
+[connection signal="body_entered" from="Mid" to="." method="onMidBodyEntered"]
+[connection signal="body_entered" from="BotMid" to="." method="onBotMidBodyEntered"]
+[connection signal="body_entered" from="Bot" to="." method="onBotBodyEntered"]

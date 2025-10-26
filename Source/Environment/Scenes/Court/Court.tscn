@@ -1,0 +1,150 @@
+[gd_scene load_steps=10 format=3 uid="uid://dnmxgjbv4taha"]
+
+[ext_resource type="Script" uid="uid://b2uekhga11e3u" path="res://Source/Environment/Scenes/Court/Court.gd" id="1_ooawi"]
+[ext_resource type="PackedScene" uid="uid://bagjhwxlpfd5h" path="res://Source/Characters/Player/Player.tscn" id="2_ca8md"]
+[ext_resource type="PackedScene" uid="uid://lvl25jy2a3oe" path="res://Source/Characters/Opponent/Opponent.tscn" id="3_7i3dl"]
+[ext_resource type="PackedScene" uid="uid://cfagovfl61jtd" path="res://Source/Characters/Ball/Ball.tscn" id="4_dip14"]
+[ext_resource type="FontFile" uid="uid://dkrlck86rth4s" path="res://Data/Textures/TheWildBreathOfZelda-15Lv.ttf" id="5_0figu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ooawi"]
+size = Vector2(1920, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ca8md"]
+size = Vector2(1920, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbmw4"]
+size = Vector2(100, 1424)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7i3dl"]
+size = Vector2(100, 1437)
+
+[node name="Court" type="Node2D"]
+script = ExtResource("1_ooawi")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.0967457, 0.318763, 0.129044, 1)
+
+[node name="MiddleLine" type="ColorRect" parent="."]
+offset_left = 945.0
+offset_right = 975.0
+offset_bottom = 1080.0
+
+[node name="WallTop" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop"]
+position = Vector2(960, 50)
+shape = SubResource("RectangleShape2D_ooawi")
+
+[node name="ColorRect" type="ColorRect" parent="WallTop"]
+offset_right = 1920.0
+offset_bottom = 100.0
+color = Color(0.317647, 0.784314, 0.00392157, 1)
+
+[node name="WallBot" type="StaticBody2D" parent="."]
+position = Vector2(0, 980)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBot"]
+position = Vector2(960, 50)
+shape = SubResource("RectangleShape2D_ca8md")
+
+[node name="ColorRect" type="ColorRect" parent="WallBot"]
+offset_right = 1920.0
+offset_bottom = 100.0
+color = Color(0.317647, 0.784314, 0.00392157, 1)
+
+[node name="ScoringLeft" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoringLeft"]
+position = Vector2(-130, 537)
+shape = SubResource("RectangleShape2D_lbmw4")
+
+[node name="ScoringRight" type="Area2D" parent="."]
+position = Vector2(1920, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoringRight"]
+position = Vector2(115, 526.5)
+shape = SubResource("RectangleShape2D_7i3dl")
+
+[node name="Player" parent="." instance=ExtResource("2_ca8md")]
+position = Vector2(20, 478)
+
+[node name="Opponent" parent="." instance=ExtResource("3_7i3dl")]
+position = Vector2(1871, 478)
+
+[node name="Ball" parent="." instance=ExtResource("4_dip14")]
+position = Vector2(945, 553)
+collision_mask = 3
+motion_mode = 1
+
+[node name="ScorePanel" type="ColorRect" parent="."]
+visible = false
+offset_left = 710.0
+offset_top = 440.0
+offset_right = 1210.0
+offset_bottom = 640.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(1, 1, 1, 0.341176)
+
+[node name="PlayerScoreLabel" type="Label" parent="ScorePanel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 55.0
+offset_top = -78.5
+offset_right = 143.0
+offset_bottom = 78.5
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_0figu")
+theme_override_font_sizes/font_size = 150
+text = "0"
+
+[node name="Label" type="Label" parent="ScorePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -78.5
+offset_right = 27.0
+offset_bottom = 78.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_0figu")
+theme_override_font_sizes/font_size = 150
+text = "-"
+
+[node name="OpponentScoreLabel" type="Label" parent="ScorePanel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -156.0
+offset_top = -78.5
+offset_right = -68.0
+offset_bottom = 78.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_0figu")
+theme_override_font_sizes/font_size = 150
+text = "0"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="body_entered" from="ScoringLeft" to="." method="onPlayerScoreEntered"]
+[connection signal="body_entered" from="ScoringRight" to="." method="onOpponentScoreEntered"]
+[connection signal="timeout" from="Timer" to="." method="onTimerTimeout"]

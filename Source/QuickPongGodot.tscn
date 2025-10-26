@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://bb04v022pettg"]
+
+[ext_resource type="Script" uid="uid://dmen5tdlrtnki" path="res://Source/QuickPongGodot.gd" id="1_bpo1r"]
+[ext_resource type="Script" uid="uid://g26l0lmgpwep" path="res://Source/SceneManager.gd" id="2_jb55g"]
+[ext_resource type="Script" uid="uid://ccuxn74rejmrx" path="res://Source/SceneLoader.gd" id="3_yxq6g"]
+
+[node name="QuickPongGodot" type="Node"]
+script = ExtResource("1_bpo1r")
+
+[node name="SceneManager" type="Node" parent="."]
+script = ExtResource("2_jb55g")
+
+[node name="SceneLoader" type="Node" parent="SceneManager"]
+script = ExtResource("3_yxq6g")
+
+[node name="Scenes" type="Node" parent="."]

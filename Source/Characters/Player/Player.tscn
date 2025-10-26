@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3 uid="uid://bagjhwxlpfd5h"]
+
+[ext_resource type="Texture2D" uid="uid://urgfbbjqg6ui" path="res://Data/Textures/Paddle.png" id="1_jebyb"]
+[ext_resource type="Script" uid="uid://bwcmxxdpkymua" path="res://Source/Characters/Player/Player.gd" id="1_p5x07"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5x07"]
+size = Vector2(100, 30)
+
+[node name="Player" type="Sprite2D"]
+texture = ExtResource("1_jebyb")
+centered = false
+script = ExtResource("1_p5x07")
+
+[node name="Top" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top"]
+position = Vector2(-30, 15)
+shape = SubResource("RectangleShape2D_p5x07")
+
+[node name="TopMid" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopMid"]
+position = Vector2(-30, 45)
+shape = SubResource("RectangleShape2D_p5x07")
+
+[node name="Mid" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mid"]
+position = Vector2(-30, 75)
+shape = SubResource("RectangleShape2D_p5x07")
+
+[node name="BotMid" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BotMid"]
+position = Vector2(-30, 105)
+shape = SubResource("RectangleShape2D_p5x07")
+
+[node name="Bot" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bot"]
+position = Vector2(-30, 135)
+shape = SubResource("RectangleShape2D_p5x07")
+
+[connection signal="body_entered" from="Top" to="." method="onTopBodyEntered"]
+[connection signal="body_entered" from="TopMid" to="." method="onTopMidBodyEntered"]
+[connection signal="body_entered" from="Mid" to="." method="onMidBodyEntered"]
+[connection signal="body_entered" from="BotMid" to="." method="onBotMidBodyEntered"]
+[connection signal="body_entered" from="Bot" to="." method="onBotBodyEntered"]
